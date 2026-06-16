@@ -371,14 +371,23 @@ function App() {
       gsap.utils.toArray(".section-heading h2, .agency-copy h2, .contact-card h2").forEach((heading) => {
         const split = new SplitText(heading, { type: "lines", linesClass: "split-line", aria: "none" });
         splits.push(split);
-        gsap.from(split.lines, {
-          yPercent: 105,
-          opacity: 0,
-          duration: 0.9,
-          stagger: 0.1,
-          ease: "power3.out",
-          scrollTrigger: { trigger: heading, start: "top 86%", once: true },
-        });
+        gsap.fromTo(
+          split.lines,
+          { yPercent: 105, opacity: 0 },
+          {
+            yPercent: 0,
+            opacity: 1,
+            duration: 0.9,
+            stagger: 0.1,
+            ease: "power3.out",
+            scrollTrigger: {
+              trigger: heading,
+              start: "top 86%",
+              end: "bottom 18%",
+              toggleActions: "play none none reverse",
+            },
+          },
+        );
       });
 
       [
@@ -389,25 +398,43 @@ function App() {
         [".agency-points article", ".agency-points"],
         [".review-card", ".reviews-grid"],
       ].forEach(([items, trigger]) => {
-        gsap.from(items, {
-          y: 42,
-          opacity: 0,
-          scale: 0.975,
-          duration: 0.75,
-          stagger: 0.09,
-          ease: "power3.out",
-          scrollTrigger: { trigger, start: "top 83%", once: true },
-        });
+        gsap.fromTo(
+          items,
+          { y: 42, opacity: 0, scale: 0.975 },
+          {
+            y: 0,
+            opacity: 1,
+            scale: 1,
+            duration: 0.75,
+            stagger: 0.09,
+            ease: "power3.out",
+            scrollTrigger: {
+              trigger,
+              start: "top 83%",
+              end: "bottom 16%",
+              toggleActions: "play none none reverse",
+            },
+          },
+        );
       });
 
-      gsap.from(".promo-banner", {
-        clipPath: "inset(12% 10% 12% 10% round 48px)",
-        scale: 0.96,
-        opacity: 0.7,
-        duration: 1.1,
-        ease: "power3.out",
-        scrollTrigger: { trigger: ".promo-banner", start: "top 82%", once: true },
-      });
+      gsap.fromTo(
+        ".promo-banner",
+        { clipPath: "inset(12% 10% 12% 10% round 48px)", scale: 0.96, opacity: 0.7 },
+        {
+          clipPath: "inset(0% 0% 0% 0% round 32px)",
+          scale: 1,
+          opacity: 1,
+          duration: 1.1,
+          ease: "power3.out",
+          scrollTrigger: {
+            trigger: ".promo-banner",
+            start: "top 82%",
+            end: "bottom 18%",
+            toggleActions: "play none none reverse",
+          },
+        },
+      );
 
       gsap.to(".promo-stamp", {
         rotation: 17,
@@ -424,15 +451,24 @@ function App() {
 
       gsap.to(".footer-wave-back", { xPercent: -8, duration: 7, repeat: -1, yoyo: true, ease: "sine.inOut" });
       gsap.to(".footer-wave-front", { xPercent: 6, duration: 5, repeat: -1, yoyo: true, ease: "sine.inOut" });
-      gsap.from(".footer-wordmark span", {
-        yPercent: 75,
-        opacity: 0,
-        rotate: 3,
-        duration: 1.1,
-        stagger: 0.08,
-        ease: "power3.out",
-        scrollTrigger: { trigger: ".footer-panel", start: "top 78%", once: true },
-      });
+      gsap.fromTo(
+        ".footer-wordmark span",
+        { yPercent: 75, opacity: 0, rotate: 3 },
+        {
+          yPercent: 0,
+          opacity: 1,
+          rotate: 0,
+          duration: 1.1,
+          stagger: 0.08,
+          ease: "power3.out",
+          scrollTrigger: {
+            trigger: ".footer-panel",
+            start: "top 78%",
+            end: "bottom 18%",
+            toggleActions: "play none none reverse",
+          },
+        },
+      );
     }, appRef);
 
     return () => {
